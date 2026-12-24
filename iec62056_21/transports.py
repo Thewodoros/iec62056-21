@@ -23,7 +23,7 @@ class BaseTransport:
     def __init__(self, timeout: int = 30):
         self.timeout = timeout
 
-    def connect(self) -> None:
+    def connect(self, baudrate: int = 300) -> None:
         raise NotImplemented("Must be defined in subclass")
 
     def disconnect(self) -> None:
@@ -312,7 +312,7 @@ class TcpTransport(BaseTransport):
         self.address = address
         self.socket: Optional[socket.socket] = self._get_socket()
 
-    def connect(self) -> None:
+    def connect(self, baudrate: int = 300) -> None:
         """
         Connects the socket to the device network interface.
         """
