@@ -307,7 +307,7 @@ class Iec6205621Client:
 
         :param timeout:
         """
-        data = self.transport.read()
+        data = self.transport.read(timeout)
         if data.startswith(b"\x01"):
             # We probably received a password challenge
             return messages.CommandMessage.from_bytes(data)
@@ -347,6 +347,7 @@ class Iec6205621Client:
         battery_powered=False,
         error_parser_class=exceptions.DummyErrorParser,
         baudrate=300,
+        timeout=10,
     ):
         """
         Initiates the client with a serial transport.
@@ -357,7 +358,7 @@ class Iec6205621Client:
         :param battery_powered:
         :return:
         """
-        transport = transports.SerialTransport(port=port)
+        transport = transports.SerialTransport(port=port, timeout=timeout)
         return cls(
             transport, device_address, password, battery_powered, error_parser_class, baudrate
         )
