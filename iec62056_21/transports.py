@@ -290,18 +290,7 @@ class SerialTransport(BaseTransport):
             raise TransportError("Serial port is closed.")
 
         logger.info(f"Switching baudrate to: {baud}")
-        self.port = self.port = serial.Serial(
-            self.port_name,
-            baudrate=baud,
-            parity=serial.PARITY_EVEN,
-            stopbits=serial.STOPBITS_ONE,
-            bytesize=serial.SEVENBITS,
-            writeTimeout=0,
-            timeout=self.timeout,
-            rtscts=False,
-            dsrdtr=False,
-            xonxoff=False,
-        )
+        self.port.baudrate = baud
 
     def __repr__(self):
         return (

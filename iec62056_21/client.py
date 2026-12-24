@@ -48,6 +48,7 @@ class Iec6205621Client:
         password="00000000",
         battery_powered=False,
         error_parser_class=exceptions.DummyErrorParser,
+        baudrate=300,
     ):
 
         self.transport = transport
@@ -59,7 +60,7 @@ class Iec6205621Client:
         self.manufacturer_id = None
         self.use_short_reaction_time = False
         self.error_parser = error_parser_class()
-        self._current_baudrate: int = 300
+        self._current_baudrate: int = baudrate
 
         if self.transport.TRANSPORT_REQUIRES_ADDRESS and not self.device_address:
             raise exceptions.Iec6205621ClientError(
@@ -134,7 +135,7 @@ class Iec6205621Client:
         """
         Connect to the device
         """
-        self.transport.connect()
+        self.transport.connect(baudrate=self._current_baudrate)
 
     def disconnect(self):
         """
@@ -234,8 +235,9 @@ class Iec6205621Client:
         self.transport.send(ack_message.to_bytes())
         self.rest()
         self.transport.switch_baudrate(
-            baud=self.BAUDRATES_MODE_C[self._switchover_baudrate_char]
+            baud=self.switchover_baudrate
         )
+        self._current_baudrate = self.switchover_baudrate
 
     def send_init_request(self):
         """
@@ -344,6 +346,7 @@ class Iec6205621Client:
         password="00000000",
         battery_powered=False,
         error_parser_class=exceptions.DummyErrorParser,
+        baudrate=300,
     ):
         """
         Initiates the client with a serial transport.
@@ -356,7 +359,7 @@ class Iec6205621Client:
         """
         transport = transports.SerialTransport(port=port)
         return cls(
-            transport, device_address, password, battery_powered, error_parser_class
+            transport, device_address, password, battery_powered, error_parser_class, baudrate
         )
 
     @classmethod
