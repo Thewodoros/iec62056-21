@@ -21,6 +21,7 @@ def main(args):
             timeout=args.timeout)
     client.connect()
     readout = client.standard_readout()
+    client.send_break()
     if args.outfile:
         with open(args.outfile, 'w', newline='') as csvfile:
             write_csv(csvfile, readout.data)
